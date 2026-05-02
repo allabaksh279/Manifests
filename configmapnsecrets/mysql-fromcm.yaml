@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mysql-fromcm
+  labels:
+    api.kubernetes.io/name: mysql-fromcm
+spec:
+  containers:
+  - name: mysql-fromcm
+    image: mysql:latest
+    ports:
+    - containerPort: 3306
+    envFrom:
+    - configMapRef:
+        name: mysql-cm
+        optional: false
+    
